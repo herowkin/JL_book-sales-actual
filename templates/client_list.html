@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Client List / Update</h2>
+
+<table border="1" cellpadding="5">
+  <tr>
+    <th>ID</th>
+    <th>Last</th>
+    <th>First</th>
+    <th>Address</th>
+    <th>City</th>
+    <th>State</th>
+    <th>ZIP</th>
+    <th>Referred</th>
+    <th>Region</th>
+    <th>Email</th>
+    <th>Action</th>
+  </tr>
+
+  {% for c in clients %}
+  <tr>
+    <form method="post">
+      <td>{{ c[0] }} <input type="hidden" name="customerid" value="{{ c[0] }}"></td>
+      <td><input type="text" name="lastname" value="{{ c[1] }}"></td>
+      <td><input type="text" name="firstname" value="{{ c[2] }}"></td>
+
+      <td><input type="text" name="address" value="{{ c[3] }}"></td>
+      <td><input type="text" name="city" value="{{ c[4] }}"></td>
+      <td><input type="text" name="state" value="{{ c[5] }}"></td>
+      <td><input type="text" name="zip" value="{{ c[6] }}"></td>
+      <td><input type="number" name="referred" value="{{ c[7] }}"></td>
+      <td><input type="text" name="region" value="{{ c[8] }}"></td>
+      <td><input type="text" name="email" value="{{ c[9] }}"></td>
+
+      <td><button type="submit">Save</button></td>
+    </form>
+  </tr>
+  {% endfor %}
+</table>
+
+{% endblock %}

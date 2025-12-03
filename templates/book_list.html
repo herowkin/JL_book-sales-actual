@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Book List / Update</h2>
+
+<table border="1" cellpadding="5">
+  <tr>
+    <th>ISBN</th>
+    <th>Title</th>
+    <th>Pubdate</th>
+    <th>PubID</th>
+    <th>Cost</th>
+    <th>Retail</th>
+    <th>Discount</th>
+    <th>Category</th>
+    <th>Action</th>
+  </tr>
+
+  {% for b in books %}
+  <tr>
+    <form method="post">
+      <td>
+        {{ b[0] }}
+        <input type="hidden" name="isbn" value="{{ b[0] }}">
+      </td>
+      <td>{{ b[1] }}</td>
+      <td>{{ b[2] }}</td>
+      <td>{{ b[3] }}</td>
+
+      <td><input type="number" step="0.01" name="cost" value="{{ b[4] }}"></td>
+      <td><input type="number" step="0.01" name="retail" value="{{ b[5] }}"></td>
+      <td>{{ b[6] }}</td>
+      <td><input type="text" name="category" value="{{ b[7] }}"></td>
+
+      <td><button type="submit">Save</button></td>
+    </form>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

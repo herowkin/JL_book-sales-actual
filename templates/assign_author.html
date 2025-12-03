@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Assign Author to Book (Task 2-2)</h2>
+
+<form method="post">
+  <label>Please choose Book (ISBN):</label>
+  <select name="isbn" required>
+    <option value="">-- Select Book --</option>
+    {% for b in books %}
+      <option value="{{ b[0] }}">{{ b[0] }} - {{ b[1] }}</option>
+    {% endfor %}
+  </select>
+  <br><br>
+
+  <label>Please choose Author ID for this book:</label>
+  <select name="authorid" required>
+    <option value="">-- Select Author --</option>
+    {% for a in authors %}
+      <option value="{{ a[0] }}">{{ a[0] }} - {{ a[1] }}, {{ a[2] }}</option>
+    {% endfor %}
+  </select>
+  <br><br>
+
+  <button type="submit">Assign</button>
+</form>
+
+{% endblock %}
